@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sateesh Yadav | Java Developer Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #1e1b4b 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(96, 165, 250, 0.2);
+        }
+        
+        .skill-bar {
+            background: linear-gradient(90deg, #60a5fa, #a78bfa);
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .typing-effect {
+            border-right: 3px solid #60a5fa;
+            animation: blink 0.7s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { border-color: #60a5fa; }
+            50% { border-color: transparent; }
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #60a5fa, #a78bfa);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .timeline-line {
+            background: linear-gradient(180deg, #60a5fa, #a78bfa);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold gradient-text">SY</a>
+                <div class="hidden md:flex gap-8">
+                    <a href="#home" class="nav-link text-slate-300 hover:text-white transition">Home</a>
+                    <a href="#about" class="nav-link text-slate-300 hover:text-white transition">About</a>
+                    <a href="#skills" class="nav-link text-slate-300 hover:text-white transition">Skills</a>
+                    <a href="#projects" class="nav-link text-slate-300 hover:text-white transition">Projects</a>
+                    <a href="#education" class="nav-link text-slate-300 hover:text-white transition">Education</a>
+                    <a href="#contact" class="nav-link text-slate-300 hover:text-white transition">Contact</a>
+                </div>
+                <button id="menuBtn" class="md:hidden text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-slate-800 px-6 py-4">
+            <a href="#home" class="block py-2 text-slate-300 hover:text-white">Home</a>
+            <a href="#about" class="block py-2 text-slate-300 hover:text-white">About</a>
+            <a href="#skills" class="block py-2 text-slate-300 hover:text-white">Skills</a>
+            <a href="#projects" class="block py-2 text-slate-300 hover:text-white">Projects</a>
+            <a href="#education" class="block py-2 text-slate-300 hover:text-white">Education</a>
+            <a href="#contact" class="block py-2 text-slate-300 hover:text-white">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+<section id="home" class="gradient-bg min-h-screen flex items-center justify-center pt-20 relative">
+    <div class="max-w-6xl mx-auto px-6 text-center relative z-10">
+
+        <!-- PHOTO -->
+        <div class="floating mb-8">
+            <div class="w-40 h-40 mx-auto rounded-full bg-gradient-to-r from-blue-500 to-purple-500 p-1">
+                <div class="w-full h-full rounded-full overflow-hidden bg-slate-800 flex items-center justify-center">
+                    <img src="Images/myPhoto.jpeg"alt="Satessh Yadav"
+                         class="w-full h-full object-cover rounded-full">
+                </div>
+            </div>
+        </div>
+
+        <h1 class="text-4xl md:text-6xl font-bold mb-4">
+            Hi, I'm <span class="gradient-text">Sateesh Yadav</span>
+        </h1>
+        <p class="text-xl text-slate-300 mb-4">Java Developer</p>
+        <p class="text-slate-400 max-w-xl mx-auto mb-6">
+            Passionate about building robust backend solutions with Java & Spring Boot.
+        </p>
+
+        <div class="flex gap-4 justify-center">
+            <a href="#projects" class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full">View Projects</a>
+            <a href="#contact" class="px-6 py-3 border border-blue-500 rounded-full">Contact</a>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-slate-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+                    About <span class="gradient-text">Me</span>
+                </h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mb-12 rounded-full"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl blur opacity-30"></div>
+                        <div class="relative bg-slate-800 p-8 rounded-2xl">
+                            <i class="fas fa-code text-6xl gradient-text mb-4"></i>
+                            <h3 class="text-xl font-semibold mb-4">Java Developer</h3>
+                            <p class="text-slate-400 leading-relaxed">
+                                A passionate and dedicated fresher looking to start my career as a Java Developer. 
+                                I specialize in Core Java, Spring Boot, and SQL to build innovative and scalable applications.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold mb-6 gradient-text">Career Objective</h3>
+                    <p class="text-slate-300 leading-relaxed mb-6">
+                        To begin my career as a Java Developer, utilizing my skills in Core Java, Spring Boot, and SQL 
+                        to contribute to innovative projects, while continuously learning and growing in a dynamic 
+                        software development environment.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-800 p-4 rounded-lg">
+                            <i class="fas fa-graduation-cap text-blue-400 text-xl mb-2"></i>
+                            <p class="text-sm text-slate-400">Degree</p>
+                            <p class="font-semibold">BCA</p>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-lg">
+                            <i class="fas fa-map-marker-alt text-purple-400 text-xl mb-2"></i>
+                            <p class="text-sm text-slate-400">Location</p>
+                            <p class="font-semibold">Varanasi, U.P.</p>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-lg">
+                            <i class="fas fa-briefcase text-blue-400 text-xl mb-2"></i>
+                            <p class="text-sm text-slate-400">Experience</p>
+                            <p class="font-semibold">Fresher</p>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-lg">
+                            <i class="fas fa-certificate text-purple-400 text-xl mb-2"></i>
+                            <p class="text-sm text-slate-400">Certified</p>
+                            <p class="font-semibold">Java Developer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-slate-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+                    Technical <span class="gradient-text">Skills</span>
+                </h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mb-12 rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Programming Languages -->
+                <div class="fade-in card-hover bg-slate-900 p-6 rounded-2xl border border-slate-700">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fab fa-java text-2xl text-blue-400"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Programming</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm text-slate-400">Core Java (OOPs, Collections, Stream API)</span>
+                                <span class="text-sm text-blue-400">90%</span>
+                            </div>
+                            <div class="h-2 bg-slate-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm text-slate-400">Advanced Java (Servlets, JSP)</span>
+                                <span class="text-sm text-blue-400">80%</span>
+                            </div>
+                            <div class="h-2 bg-slate-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frameworks -->
+                <div class="fade-in card-hover bg-slate-900 p-6 rounded-2xl border border-slate-700">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-leaf text-2xl text-green-400"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Frameworks</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-2 bg-green-500/20 text-green-400 rounded-full text-sm">Spring</span>
+                        <span class="px-4 py-2 bg-green-500/20 text-green-400 rounded-full text-sm">Spring Boot</span>
+                        <span class="px-4 py-2 bg-green-500/20 text-green-400 rounded-full text-sm">MVC</span>
+                        <span class="px-4 py-2 bg-green-500/20 text-green-400 rounded-full text-sm">REST API</span>
+                    </div>
+                </div>
+
+                <!-- Databases -->
+                <div class="fade-in card-hover bg-slate-900 p-6 rounded-2xl border border-slate-700">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-database text-2xl text-orange-400"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Databases</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-2 bg-orange-500/20 text-orange-400 rounded-full text-sm">MySQL</span>
+                        <span class="px-4 py-2 bg-orange-500/20 text-orange-400 rounded-full text-sm">Oracle</span>
+                        <span class="px-4 py-2 bg-orange-500/20 text-orange-400 rounded-full text-sm">PL/SQL</span>
+                        <span class="px-4 py-2 bg-orange-500/20 text-orange-400 rounded-full text-sm">JDBC</span>
+                    </div>
+                </div>
+
+                <!-- Web Technologies -->
+                <div class="fade-in card-hover bg-slate-900 p-6 rounded-2xl border border-slate-700">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-pink-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-globe text-2xl text-pink-400"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Web Technologies</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-2 bg-pink-500/20 text-pink-400 rounded-full text-sm">HTML5</span>
+                        <span class="px-4 py-2 bg-pink-500/20 text-pink-400 rounded-full text-sm">CSS3</span>
+                        <span class="px-4 py-2 bg-pink-500/20 text-pink-400 rounded-full text-sm">Bootstrap</span>
+                        <span class="px-4 py-2 bg-pink-500/20 text-pink-400 rounded-full text-sm">JavaScript</span>
+                    </div>
+                </div>
+
+                <!-- Developer Tools -->
+                <div class="fade-in card-hover bg-slate-900 p-6 rounded-2xl border border-slate-700">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-cyan-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-tools text-2xl text-cyan-400"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Developer Tools</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-2 bg-cyan-500/20 text-cyan-400 rounded-full text-sm">Eclipse</span>
+                        <span class="px-4 py-2 bg-cyan-500/20 text-cyan-400 rounded-full text-sm">IntelliJ IDEA</span>
+                        <span class="px-4 py-2 bg-cyan-500/20 text-cyan-400 rounded-full text-sm">VS Code</span>
+                    </div>
+                </div>
+
+                <!-- Operating Systems -->
+                <div class="fade-in card-hover bg-slate-900 p-6 rounded-2xl border border-slate-700">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fab fa-windows text-2xl text-yellow-400"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Operating Systems</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-2 bg-yellow-500/20 text-yellow-400 rounded-full text-sm">Windows</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-slate-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+                    My <span class="gradient-text">Projects</span>
+                </h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mb-12 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Banking Application -->
+                <div class="fade-in card-hover bg-slate-800 rounded-2xl overflow-hidden border border-slate-700">
+                    <div class="h-48 bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center">
+                        <i class="fas fa-university text-6xl text-white/80"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs">Java</span>
+                            <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs">Spring Boot</span>
+                            <span class="px-3 py-1 bg-orange-500/20 text-orange-400 rounded-full text-xs">JDBC</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Banking Application</h3>
+                        <p class="text-sm text-slate-400 mb-4">Sep 2025 – Nov 2025</p>
+                        <ul class="text-slate-300 text-sm space-y-2 mb-6">
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                Developed a secure banking application using Spring Boot and MVC architecture
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                Implemented account creation, login, balance inquiry, deposit, withdrawal & fund transfer
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                Designed role-based access for Admin and Customers with authentication
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                Created responsive UI using HTML, CSS, Bootstrap, and JavaScript
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- School Management System -->
+                <div class="fade-in card-hover bg-slate-800 rounded-2xl overflow-hidden border border-slate-700">
+                    <div class="h-48 bg-gradient-to-br from-green-600 to-teal-600 flex items-center justify-center">
+                        <i class="fas fa-school text-6xl text-white/80"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs">Spring Boot</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs">Security</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">School Management System</h3>
+                        <p class="text-sm text-slate-400 mb-4">Apr 2024 – Sep 2024</p>
+                        <ul class="text-slate-300 text-sm space-y-2 mb-6">
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                Developed modules for students (academic records, attendance) and teachers
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                Implemented fee management system with receipt generation and dues tracking
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                Designed role-based authentication using Spring Boot Security
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                Built report generation for performance, fee status, and attendance summaries
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Training Section -->
+    <section id="education" class="py-20 bg-slate-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+                    Education & <span class="gradient-text">Training</span>
+                </h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mb-12 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Education -->
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold mb-8 flex items-center gap-3">
+                        <i class="fas fa-graduation-cap text-blue-400"></i>
+                        Education
+                    </h3>
+                    <div class="relative pl-8 border-l-2 border-blue-500">
+                        <div class="absolute left-0 top-0 w-4 h-4 bg-blue-500 rounded-full -translate-x-1/2"></div>
+                        <div class="bg-slate-900 p-6 rounded-xl mb-6">
+                            <h4 class="text-lg font-semibold">Bachelor of Computer Applications (BCA)</h4>
+                            <p class="text-blue-400 mb-2">Mahatma Gandhi Kashi Vidyapith University, Varanasi</p>
+                            <p class="text-slate-400 text-sm mb-2">Aug 2021 – Sep 2024</p>
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-sm">65%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Training & Certifications -->
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold mb-8 flex items-center gap-3">
+                        <i class="fas fa-certificate text-purple-400"></i>
+                        Training & Certifications
+                    </h3>
+                    <div class="relative pl-8 border-l-2 border-purple-500">
+                        <div class="absolute left-0 top-0 w-4 h-4 bg-purple-500 rounded-full -translate-x-1/2"></div>
+                        <div class="bg-slate-900 p-6 rounded-xl mb-6">
+                            <h4 class="text-lg font-semibold">Java Full Stack Developer Training</h4>
+                            <p class="text-purple-400 mb-2">Naresh i Technologies, Hyderabad</p>
+                            <p class="text-slate-400 text-sm mb-3">Jan 2024 – Jun 2024</p>
+                            <p class="text-slate-300 text-sm">
+                                Gained hands-on training in Core Java, Advanced Java, Spring Boot, JDBC, SQL, REST APIs.
+                            </p>
+                        </div>
+                        <div class="absolute left-0 top-48 w-4 h-4 bg-purple-500 rounded-full -translate-x-1/2"></div>
+                        <div class="bg-slate-900 p-6 rounded-xl">
+                            <h4 class="text-lg font-semibold">Java Certification (Core & Advanced)</h4>
+                            <p class="text-purple-400 mb-2">Naresh i Technologies</p>
+                            <div class="flex items-center gap-2 mt-3">
+                                <i class="fas fa-award text-yellow-400"></i>
+                                <span class="text-slate-300 text-sm">Certified Java Developer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+                    Get In <span class="gradient-text">Touch</span>
+                </h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mb-12 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="fade-in card-hover bg-slate-800 p-8 rounded-2xl text-center border border-slate-700">
+                    <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-envelope text-2xl text-blue-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Email</h3>
+                    <a href="mailto:ysateeshyadav546@gmail.com" class="text-slate-400 hover:text-blue-400 transition text-sm break-all">
+                        ysateeshyadav546@gmail.com
+                    </a>
+                </div>
+
+                <div class="fade-in card-hover bg-slate-800 p-8 rounded-2xl text-center border border-slate-700">
+                    <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-phone text-2xl text-green-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Phone</h3>
+                    <a href="tel:+919867765995" class="text-slate-400 hover:text-green-400 transition">
+                        +91 9867765995
+                    </a>
+                </div>
+
+                <div class="fade-in card-hover bg-slate-800 p-8 rounded-2xl text-center border border-slate-700">
+                    <div class="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fab fa-linkedin text-2xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">LinkedIn</h3>
+                    <a href="https://linkedin.com" target="_blank" class="text-slate-400 hover:text-purple-400 transition">
+                        Connect with me
+                    </a>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="fade-in max-w-2xl mx-auto">
+                <form id="contactForm" class="bg-slate-800 p-8 rounded-2xl border border-slate-700">
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Your Name</label>
+                            <input type="text" class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg focus:outline-none focus:border-blue-500 transition" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Your Email</label>
+                            <input type="email" class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg focus:outline-none focus:border-blue-500 transition" placeholder="john@example.com">
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2">Subject</label>
+                        <input type="text" class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg focus:outline-none focus:border-blue-500 transition" placeholder="Job Opportunity">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2">Message</label>
+                        <textarea rows="5" class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg focus:outline-none focus:border-blue-500 transition resize-none" placeholder="Your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg font-semibold hover:opacity-90 transition transform hover:scale-[1.02]">
+                        <i class="fas fa-paper-plane mr-2"></i>Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 py-8 border-t border-slate-700">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-slate-400 mb-4">
+                Designed & Built by <span class="gradient-text font-semibold">Sateesh Yadav</span>
+            </p>
+            <div class="flex gap-6 justify-center mb-4">
+                <a href="mailto:ysateeshyadav546@gmail.com" class="text-slate-400 hover:text-blue-400 transition">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="text-slate-400 hover:text-blue-400 transition">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="tel:+919867765995" class="text-slate-400 hover:text-blue-400 transition">
+                    <i class="fas fa-phone"></i>
+                </a>
+            </div>
+            <p class="text-slate-500 text-sm">
+                © 2024 Sateesh Yadav. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Animation
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Typing Effect
+        const titles = ['Java Developer', 'Spring Boot Developer', 'Backend Developer', 'Full Stack Developer'];
+        let titleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingText = document.getElementById('typingText');
+
+        function typeEffect() {
+            const currentTitle = titles[titleIndex];
+            
+            if (isDeleting) {
+                typingText.textContent = currentTitle.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingText.textContent = currentTitle.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentTitle.length) {
+                isDeleting = true;
+                setTimeout(typeEffect, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                titleIndex = (titleIndex + 1) % titles.length;
+                setTimeout(typeEffect, 500);
+            } else {
+                setTimeout(typeEffect, isDeleting ? 50 : 100);
+            }
+        }
+
+        typeEffect();
+
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+
+        // Navbar Background on Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-slate-900/95');
+            } else {
+                nav.classList.remove('bg-slate-900/95');
+            }
+        });
+    </script>
+</body>
+</html>
